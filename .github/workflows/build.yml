@@ -1,15 +1,8 @@
 name: "FAP Build"
-on:
-  push:
-    branches:
-      - feature_wifi_marauder_app
-  pull_request:
-  schedule:
-    # do a build every day
-    - cron: "1 1 * * *"
+on: push
 jobs:
   ufbt-build-action:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         include:
@@ -38,5 +31,6 @@ jobs:
       - name: Upload app artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.event.repository.name }}-${{ steps.build-app.outputs.suffix }}
+          name: ${{ github.event.repository.name }}-${{ 
+            steps.build-app.outputs.suffix }}
           path: ${{ steps.build-app.outputs.fap-artifacts }}
